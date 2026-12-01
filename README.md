@@ -1,84 +1,177 @@
-MyBatis JPetStore
-=================
+# JPetStore – Java Web Application
 
-[![Java CI](https://github.com/mybatis/jpetstore-6/actions/workflows/ci.yaml/badge.svg)](https://github.com/mybatis/jpetstore-6/actions/workflows/ci.yaml)
-[![Container Support](https://github.com/mybatis/jpetstore-6/actions/workflows/support.yaml/badge.svg)](https://github.com/mybatis/jpetstore-6/actions/workflows/support.yaml)
-[![Coverage Status](https://coveralls.io/repos/github/mybatis/jpetstore-6/badge.svg?branch=master)](https://coveralls.io/github/mybatis/jpetstore-6?branch=master)
-[![License](https://img.shields.io/:license-apache-brightgreen.svg)](https://www.apache.org/licenses/LICENSE-2.0.html)
+A Java-based web application built using MyBatis, Spring, and Stripes. This project uses the MyBatis JPetStore application as the base application and includes containerisation and deployment configuration.
 
-![mybatis-jpetstore](https://mybatis.org/images/mybatis-logo.png)
+## Project Overview
 
-JPetStore 6 is a full web application built on top of MyBatis 3, Spring 5 and Stripes.
+JPetStore 6 is a sample e-commerce web application that demonstrates a traditional Java web application architecture.
 
-Essentials
-----------
+The application is built using:
 
-* [See the docs](http://www.mybatis.org/jpetstore-6)
+- Java
+- MyBatis 3
+- Spring Framework 5
+- Stripes Framework
+- Maven
+- Apache Tomcat
 
-## Other versions that you may want to know about
+This repository contains the application source code along with configuration files for building, running, and deploying the application.
 
-- JPetstore on top of Spring, Spring MVC, MyBatis 3, and Spring Security https://github.com/making/spring-jpetstore
-- JPetstore with Vaadin and Spring Boot with Java Config https://github.com/igor-baiborodine/jpetstore-6-vaadin-spring-boot
-- JPetstore on MyBatis Spring Boot Starter https://github.com/kazuki43zoo/mybatis-spring-boot-jpetstore
+## Repository Structure
 
-## Run on Application Server
-Running JPetStore sample under Tomcat (using the [cargo-maven2-plugin](https://codehaus-cargo.github.io/cargo/Maven2+plugin.html)).
-
-- Clone this repository
-
-  ```
-  $ git clone https://github.com/mybatis/jpetstore-6.git
-  ```
-
-- Build war file
-
-  ```
-  $ cd jpetstore-6
-  $ ./mvnw clean package
-  ```
-
-- Startup the Tomcat server and deploy web application
-
-  ```
-  $ ./mvnw cargo:run -P tomcat90
-  ```
-
-  > Note:
-  >
-  > We provide maven profiles per application server as follow:
-  >
-  > | Profile        | Description |
-  > | -------------- | ----------- |
-  > | tomcat90       | Running under the Tomcat 9.0 |
-  > | tomcat85       | Running under the Tomcat 8.5 |
-  > | tomee80        | Running under the TomEE 8.0(Java EE 8) |
-  > | tomee71        | Running under the TomEE 7.1(Java EE 7) |
-  > | wildfly26      | Running under the WildFly 26(Java EE 8) |
-  > | wildfly13      | Running under the WildFly 13(Java EE 7) |
-  > | liberty-ee8    | Running under the WebSphere Liberty(Java EE 8) |
-  > | liberty-ee7    | Running under the WebSphere Liberty(Java EE 7) |
-  > | jetty          | Running under the Jetty 9 |
-  > | glassfish5     | Running under the GlassFish 5(Java EE 8) |
-  > | glassfish4     | Running under the GlassFish 4(Java EE 7) |
-  > | resin          | Running under the Resin 4 |
-
-- Run application in browser http://localhost:8080/jpetstore/ 
-- Press Ctrl-C to stop the server.
-
-## Run on Docker
+```text
+jpetstore-java-devops-cicd/
+│
+├── .github/
+│   └── workflows/
+│       └── GitHub Actions workflows
+│
+├── Ansible/
+│   ├── docker.yaml
+│   ├── k8s.yaml
+│   └── kube.yaml
+│
+├── src/
+│   ├── main/
+│   ├── site/
+│   └── test/
+│
+├── Dockerfile
+├── docker-compose.yaml
+├── deployment.yaml
+├── pom.xml
+├── mvnw
+├── mvnw.cmd
+└── README.md
 ```
-docker build . -t jpetstore
-docker run -p 8080:8080 jpetstore
+
+## Application Build
+
+The application uses Maven for dependency management, compilation, and packaging.
+
+Clone the repository:
+
+```bash
+git clone https://github.com/SatishPolaka/jpetstore-java-devops-cicd.git
 ```
-or with Docker Compose:
+
+Navigate to the project directory:
+
+```bash
+cd jpetstore-java-devops-cicd
 ```
+
+Build the application:
+
+```bash
+./mvnw clean package
+```
+
+On Windows:
+
+```bash
+mvnw.cmd clean package
+```
+
+## Run with Docker
+
+Build the Docker image:
+
+```bash
+docker build -t jpetstore .
+```
+
+Run the container:
+
+```bash
+docker run -d -p 8080:8080 --name jpetstore jpetstore
+```
+
+Access the application:
+
+```text
+http://localhost:8080/jpetstore/
+```
+
+## Run with Docker Compose
+
+Start the application:
+
+```bash
 docker compose up -d
 ```
 
-## Try integration tests
+Check running containers:
 
-Perform integration tests for screen transition.
+```bash
+docker ps
+```
 
+Stop the application:
+
+```bash
+docker compose down
 ```
-$ ./mvnw clean verify -P tomcat90
+
+## Kubernetes Deployment
+
+The repository includes a Kubernetes deployment manifest.
+
+Apply the deployment configuration:
+
+```bash
+kubectl apply -f deployment.yaml
 ```
+
+Check the deployment:
+
+```bash
+kubectl get deployments
+```
+
+Check the application pods:
+
+```bash
+kubectl get pods
+```
+
+## Ansible Automation
+
+The repository includes Ansible configuration files for automation related to Docker and Kubernetes.
+
+These files provide a foundation for automating application deployment and environment configuration.
+
+## CI Workflows
+
+The repository includes GitHub Actions workflow configurations under:
+
+```text
+.github/workflows/
+```
+
+These workflows support automated project checks and CI activities.
+
+## Project Purpose
+
+This project provides a Java application environment for practising:
+
+- Java application build and packaging
+- Docker containerisation
+- Docker Compose
+- Kubernetes deployment
+- Ansible automation
+- CI workflow configuration
+
+The project can be extended with additional DevOps automation and cloud deployment components.
+
+## Original Project
+
+This project is based on the open-source MyBatis JPetStore 6 application.
+
+Original repository:
+
+https://github.com/mybatis/jpetstore-6
+
+## License
+
+The original MyBatis JPetStore project is licensed under the Apache License 2.0.
